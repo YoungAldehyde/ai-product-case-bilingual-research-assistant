@@ -17,3 +17,4 @@ venv/
 data/
 build/
 .DS_Store
+!/example.csv

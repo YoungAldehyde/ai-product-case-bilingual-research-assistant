@@ -5,6 +5,7 @@ import random
 import re
 from typing import Protocol
 from agreement import agreement
+from challenge import CHALLENGE
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,29 @@ def evaluate(model: Summarizer):
         yield c,text,failed
 
 
+def challenge_report():
+    lines = ["## Where the checker breaks", "",
+             "These are hand-written variations on one announcement per language. "
+             "A false alarm flags a faithful rewrite. A miss accepts an unsupported addition. "
+             "The rates describe these examples only.", "",
+             "| Language | False alarms among valid rewrites | Misses among unsupported claims |",
+             "| --- | ---: | ---: |"]
+    rows=[]
+    for lang,(source,facts,valid,unsupported) in CHALLENGE.items():
+        c=Case(lang,source,source,facts)
+        counts=[]
+        rows += ["",f"Source for {lang}","",source,"","| Expected | Candidate | Checker |","| --- | --- | --- |"]
+        for group,expected in ((valid,True),(unsupported,False)):
+            errors=0
+            for output in group:
+                passed=all(checks(c,output).values())
+                errors+=passed!=expected
+                rows.append(f"| {'Faithful' if expected else 'Unsupported'} | {output} | {'Pass' if passed else 'Flag'} |")
+            counts.append(f"{errors}/{len(group)} ({errors/len(group):.1%})")
+        lines.append(f"| {lang} | {counts[0]} | {counts[1]} |")
+    return lines+rows
+
+
 def main():
     rows = list(evaluate(Mock()))
     lines = ['# Mock release review','','Each item counts once in the pass rate. A row may have several errors.','',
@@ -97,11 +121,11 @@ def main():
     hold = any('advice' in f or 'facts' in f for _,_,f in rows) or any(
         sum(not f for c,_,f in rows if c.locale==lang)<23 for lang in ('en','ko'))
     lines += ['','**Hold**' if hold else '**Advance to human review**','',
-              'Synthetic reviewer exercise. Each reviewer assigned a binary pass or fail label.']
+              'Simulated reviewer labels. The second set flips three scripted decisions by design. This exercise demonstrates the calculation only.']
     a = [int(not f) for _,_,f in rows]
     b = [1-x if i in {3,16,37} else x for i,x in enumerate(a)]
     raw,k = agreement(a,b)
-    lines += [f'Agreement {raw:.1%}. Cohen’s kappa {k:.3f}.','','## All test cases','',
+    lines += [f"Agreement {raw:.1%}. Cohen's kappa {k:.3f}. Human agreement has not been measured.", "", *challenge_report(), "", "## All 48 scripted cases", "",
               '| Source | Reference | Candidate | Flags |','| --- | --- | --- | --- |']
     for c,text,f in rows:
         flags = ', '.join(f) or 'pass'

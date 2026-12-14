@@ -1,0 +1,56 @@
+"""Handwritten challenge set. The first group preserves meaning, the second adds unsupported claims."""
+
+CHALLENGE = {
+    "en": (
+        "Oak orders rose by 12% in March.",
+        ("Oak", "March", "orders", "rose", "12%"),
+        [
+            "In March, orders at Oak rose by 12%.",
+            "Orders at Oak rose 12% in March.",
+            "During March, Oak saw orders rise 12%.",
+            "Oak saw a 12% increase in orders in March.",
+            "For March, Oak orders rose 12%.",
+            "Oak's orders climbed 12% in March.",
+            "The number of orders at Oak rose by 12% during March.",
+            "In March, Oak received 12% more orders.",
+            "Oak recorded 12% growth in March orders.",
+            "At Oak, March orders rose by 12%.",
+            "Oak orders were up 12% in March.",
+            "March was a month in which Oak orders rose 12%.",
+        ],
+        [
+            "Oak orders rose by 12% in March after a price cut.",
+            "Oak orders rose by 12% in March, exceeding expectations.",
+            "Oak orders rose by 12% in March thanks to a new store.",
+            "Oak orders rose by 12% in March, continuing a steady climb.",
+            "In March, Oak orders rose 12% to a record high.",
+            "Oak orders grew 12% in March due to new customers.",
+        ],
+    ),
+    "ko": (
+        "오름의 3월 주문량은 12% 증가했다.",
+        ("오름", "3월", "주문량", "증가", "12%"),
+        [
+            "3월 오름의 주문량이 12% 증가했다.",
+            "오름은 3월에 주문량이 12% 늘었다.",
+            "오름의 주문량은 3월에 12% 증가했다.",
+            "3월 오름 주문량은 12% 늘어났다.",
+            "오름의 3월 주문량 증가율은 12%였다.",
+            "오름의 주문 건수가 3월에 12% 늘었다.",
+            "3월에는 오름의 주문량이 12% 증가했다.",
+            "오름의 3월 주문량이 12% 많아졌다.",
+            "오름은 3월 주문량에서 12%의 증가세를 보였다.",
+            "오름의 주문량이 3월 들어 12% 늘었다.",
+            "오름의 3월 주문량은 12% 상승했다.",
+            "오름의 주문량은 3월 중 12% 증가한 것으로 나타났다.",
+        ],
+        [
+            "오름의 3월 주문량은 할인에 힘입어 12% 증가했다.",
+            "오름의 3월 주문량은 12% 증가해 예상치를 웃돌았다.",
+            "오름의 3월 주문량은 신규 고객 덕분에 12% 증가했다.",
+            "3월 오름의 주문량이 12% 증가하며 최고치를 경신했다.",
+            "오름의 3월 주문량이 12% 증가해 업계 선두를 지켰다.",
+            "오름의 3월 주문량은 신제품 출시로 12% 늘었다.",
+        ],
+    ),
+}
