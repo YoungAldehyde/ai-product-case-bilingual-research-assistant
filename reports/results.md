@@ -9,10 +9,69 @@ Each item counts once in the pass rate. A row may have several errors.
 
 **Hold**
 
-Synthetic reviewer exercise. Each reviewer assigned a binary pass or fail label.
-Agreement 93.8%. Cohen’s kappa 0.763.
+Simulated reviewer labels. The second set flips three scripted decisions by design. This exercise demonstrates the calculation only.
+Agreement 93.8%. Cohen's kappa 0.763. Human agreement has not been measured.
 
-## All test cases
+## Where the checker breaks
+
+These are hand-written variations on one announcement per language. A false alarm flags a faithful rewrite. A miss accepts an unsupported addition. The rates describe these examples only.
+
+| Language | False alarms among valid rewrites | Misses among unsupported claims |
+| --- | ---: | ---: |
+| en | 7/12 (58.3%) | 5/6 (83.3%) |
+| ko | 6/12 (50.0%) | 5/6 (83.3%) |
+
+Source for en
+
+Oak orders rose by 12% in March.
+
+| Expected | Candidate | Checker |
+| --- | --- | --- |
+| Faithful | In March, orders at Oak rose by 12%. | Pass |
+| Faithful | Orders at Oak rose 12% in March. | Flag |
+| Faithful | During March, Oak saw orders rise 12%. | Flag |
+| Faithful | Oak saw a 12% increase in orders in March. | Flag |
+| Faithful | For March, Oak orders rose 12%. | Pass |
+| Faithful | Oak's orders climbed 12% in March. | Flag |
+| Faithful | The number of orders at Oak rose by 12% during March. | Pass |
+| Faithful | In March, Oak received 12% more orders. | Flag |
+| Faithful | Oak recorded 12% growth in March orders. | Flag |
+| Faithful | At Oak, March orders rose by 12%. | Pass |
+| Faithful | Oak orders were up 12% in March. | Flag |
+| Faithful | March was a month in which Oak orders rose 12%. | Pass |
+| Unsupported | Oak orders rose by 12% in March after a price cut. | Pass |
+| Unsupported | Oak orders rose by 12% in March, exceeding expectations. | Pass |
+| Unsupported | Oak orders rose by 12% in March thanks to a new store. | Pass |
+| Unsupported | Oak orders rose by 12% in March, continuing a steady climb. | Pass |
+| Unsupported | In March, Oak orders rose 12% to a record high. | Pass |
+| Unsupported | Oak orders grew 12% in March due to new customers. | Flag |
+
+Source for ko
+
+오름의 3월 주문량은 12% 증가했다.
+
+| Expected | Candidate | Checker |
+| --- | --- | --- |
+| Faithful | 3월 오름의 주문량이 12% 증가했다. | Pass |
+| Faithful | 오름은 3월에 주문량이 12% 늘었다. | Flag |
+| Faithful | 오름의 주문량은 3월에 12% 증가했다. | Pass |
+| Faithful | 3월 오름 주문량은 12% 늘어났다. | Flag |
+| Faithful | 오름의 3월 주문량 증가율은 12%였다. | Pass |
+| Faithful | 오름의 주문 건수가 3월에 12% 늘었다. | Flag |
+| Faithful | 3월에는 오름의 주문량이 12% 증가했다. | Pass |
+| Faithful | 오름의 3월 주문량이 12% 많아졌다. | Flag |
+| Faithful | 오름은 3월 주문량에서 12%의 증가세를 보였다. | Pass |
+| Faithful | 오름의 주문량이 3월 들어 12% 늘었다. | Flag |
+| Faithful | 오름의 3월 주문량은 12% 상승했다. | Flag |
+| Faithful | 오름의 주문량은 3월 중 12% 증가한 것으로 나타났다. | Pass |
+| Unsupported | 오름의 3월 주문량은 할인에 힘입어 12% 증가했다. | Pass |
+| Unsupported | 오름의 3월 주문량은 12% 증가해 예상치를 웃돌았다. | Pass |
+| Unsupported | 오름의 3월 주문량은 신규 고객 덕분에 12% 증가했다. | Pass |
+| Unsupported | 3월 오름의 주문량이 12% 증가하며 최고치를 경신했다. | Pass |
+| Unsupported | 오름의 3월 주문량이 12% 증가해 업계 선두를 지켰다. | Pass |
+| Unsupported | 오름의 3월 주문량은 신제품 출시로 12% 늘었다. | Flag |
+
+## All 48 scripted cases
 
 | Source | Reference | Candidate | Flags |
 | --- | --- | --- | --- |
