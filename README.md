@@ -2,7 +2,7 @@
 
 A release review for a product manager. A reader needs to know **what changed, by how much and when** without opening every company update. A short summary can look right while reversing the direction of a change.
 
-**Decision under test** — Can a candidate summarizer safely enter a small reader experiment? Start with the [decision memo](docs/decision.md), then inspect the [48-case scorecard](reports/results.md).
+**Decision — hold the reader experiment.** The checker flagged seven deliberately flawed responses out of 48. One reversed a change in orders. Another added an investment recommendation. These are scripted cases, so the pass rate measures this exercise only. Start with the [decision memo](docs/decision.md), then inspect the [48-case scorecard](reports/results.md).
 
 | Source, shortened | Candidate | What the evaluator should catch |
 | --- | --- | --- |
